@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashwin Kumar - Resume Website</title>
+  <style>
+    /* ====== Global Styles ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #141414;
+      color: #fff;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    h1, h2, h3 {
+      font-weight: bold;
+    }
+
+    /* ====== Header ====== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 1000;
+    }
+    header h1 {
+      color: #e50914;
+      font-size: 28px;
+    }
+    nav a {
+      margin-left: 25px;
+      font-size: 16px;
+      color: #fff;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #e50914;
+    }
+
+    /* ====== Hero Section ====== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: url("https://wallpapercave.com/wp/wp4056410.jpg") center/cover no-repeat;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      animation: fadeInUp 2s ease;
+    }
+    .hero-content h2 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 14px 28px;
+      background: #e50914;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #b20710;
+    }
+
+    /* ====== Sections ====== */
+    section {
+      padding: 80px 10%;
+    }
+    section h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+      color: #e50914;
+      border-bottom: 3px solid #e50914;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+    section p {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    /* ====== Skills ====== */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .skill {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .skill:hover {
+      transform: scale(1.05);
+      background: #333;
+    }
+
+    /* ====== Projects ====== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .project {
+      background: #222;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .project img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .project h3 {
+      padding: 15px;
+      font-size: 20px;
+      color: #e50914;
+    }
+    .project p {
+      padding: 0 15px 15px;
+      font-size: 15px;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+      background: #333;
+    }
+
+    /* ====== Contact Form ====== */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(0,0,0,0.8);
+      padding: 30px;
+      border-radius: 12px;
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .contact-form button {
+      width: 100%;
+      padding: 14px;
+      background: #e50914;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: #b20710;
+    }
+    .success-msg {
+      color: #00ff88;
+      text-align: center;
+      display: none;
+      margin-top: 10px;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      background: #000;
+      padding: 20px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    /* ====== Animations ====== */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Ashwin</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Hello, I'm Ashwin 👋</h2>
+      <p>Aspiring Software Developer | Web Designer | Passion for AI/ML</p>
+      <button class="btn" onclick="scrollToSection('about')">Explore Resume</button>
+    </div>
+  </section>
+
+  <!-- ====== About ====== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am Ashwin Kumar, a dedicated software developer with a strong background in Python, JavaScript, and modern web frameworks. I love building scalable applications and unique designs inspired by Netflix style UI.</p>
+  </section>
+
+  <!-- ====== Skills ====== -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML, CSS, JavaScript</div>
+      <div class="skill">Python & Django</div>
+      <div class="skill">React.js & Node.js</div>
+      <div class="skill">Database: MySQL & MongoDB</div>
+      <div class="skill">GitHub Hosting</div>
+      <div class="skill">Machine Learning Basics</div>
+    </div>
+  </section>
+
+  <!-- ====== Projects ====== -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <img src="https://source.unsplash.com/400x300/?website,design" alt="Project 1">
+        <h3>Portfolio Website</h3>
+        <p>Created a stylish portfolio with animations and responsive design.</p>
+      </div>
+      <div class="project">
+        <img src="https://source.unsplash.com/400x300/?coding,app" alt="Project 2">
+        <h3>Python Automation</h3>
+        <p>Built automation scripts for repetitive daily tasks.</p>
+      </div>
+      <div class="project">
+        <img src="https://source.unsplash.com/400x300/?ai,machine" alt="Project 3">
+        <h3>AI Chatbot</h3>
+        <p>Developed a chatbot using Python and NLP libraries.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_ENDPOINT" method="POST">
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Message</label>
+      <textarea name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <div class="success-msg">✅ Message Sent Successfully!</div>
+    </form>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    © 2025 Ashwin Kumar | Designed with ❤️ Netflix Style
+  </footer>
+
+  <!-- ====== JavaScript ====== -->
+  <script>
+    // Smooth Scroll
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Contact Form
+    const form = document.getElementById("contactForm");
+    const successMsg = document.querySelector(".success-msg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          successMsg.style.display = "block";
+          form.reset();
+        } else {
+          alert("❌ Error! Please try again later.");
+        }
+      });
+    });
+
+    // Fade-in animation for sections on scroll
+    const sections = document.querySelectorAll("section");
+    const options = { threshold: 0.2 };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = "fadeInUp 1.5s ease forwards";
+        }
+      });
+    }, options);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
